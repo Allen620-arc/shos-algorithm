@@ -1,0 +1,27 @@
+[
+  {
+    "title": "1. Classical Pre-processing",
+    "id": "classical-pre",
+    "explanation": "<strong>Step 1: Classical Pre-processing.</strong> We start with classical checks. First, we confirm N=15 is not even or a prime power. Then, we pick a random number 'a' (1 < a < 15) and check if it shares factors with N. Let's pick <strong>a = 7</strong>."
+  },
+  {
+    "title": "2. Check Common Divisors",
+    "id": "classical-gcd",
+    "explanation": "<strong>Step 2: Check for Common Divisors.</strong> We calculate the greatest common divisor (GCD) of 'a' and 'N'.<br><span class=\"code-block mt-2\">gcd(7, 15) = 1</span>Since the GCD is 1, 'a' and 'N' are coprime. We must proceed to the quantum core to find the factors."
+  },
+  {
+    "title": "3. Quantum Core: Period-Finding",
+    "id": "quantum-core",
+    "explanation": "<strong>Step 3: Quantum Core.</strong> This is where the magic happens. A quantum computer is used to find the period 'r' of the function <strong>7<sup>x</sup> mod 15</strong>. The period is the smallest 'r' where 7<sup>r</sup> mod 15 = 1. The quantum computer finds this period efficiently. For our example, the period is <strong>r = 4</strong>.<br>(7¹=7, 7²=4, 7³=13, 7⁴=1)"
+  },
+  {
+    "title": "4. Classical Post-processing",
+    "id": "classical-post",
+    "explanation": "<strong>Step 4: Classical Post-processing.</strong> With the period r=4, we perform classical calculations. Since 'r' is even, we can proceed. We calculate:<br><span class=\"code-block mt-2\">a<sup>r/2</sup> - 1 = 7² - 1 = 48</span>"
+  },
+  {
+    "title": "5. Find Factors",
+    "id": "classical-factors",
+    "explanation": "<strong>Step 5: Find the Factors.</strong> Finally, we find the factors by taking the GCD of our results with N.<br><span class=\"code-block mt-2\">gcd(48, 15) = 3</span><span class=\"code-block mt-2\">gcd(50, 15) = 5</span>The factors of 15 are <strong>3 and 5</strong>. Success!"
+  }
+]

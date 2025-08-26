@@ -1,0 +1,67 @@
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f5f5f4; /* stone-100 */
+  color: #3f3f46; /* zinc-700 */
+}
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 300px;
+  max-height: 400px;
+}
+@media (min-width: 768px) {
+  .chart-container {
+    height: 400px;
+  }
+}
+.step-card {
+  transition: all 0.3s ease-in-out;
+  border-color: #e7e5e4; /* stone-200 */
+}
+.step-card.active {
+  border-color: #14b8a6; /* teal-500 */
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05),
+    0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+.step-card.completed {
+  border-color: #a8a29e; /* stone-400 */
+  opacity: 0.7;
+}
+.btn-primary {
+  background-color: #14b8a6; /* teal-500 */
+  color: white;
+  transition: background-color 0.2s;
+}
+.btn-primary:hover {
+  background-color: #0d9488; /* teal-600 */
+}
+.btn-secondary {
+  background-color: #e7e5e4; /* stone-200 */
+  color: #3f3f46; /* zinc-700 */
+  transition: background-color 0.2s;
+}
+.btn-secondary:hover {
+  background-color: #d6d3d1; /* stone-300 */
+}
+.nav-link {
+  transition: color 0.2s, border-color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #14b8a6; /* teal-500 */
+  border-bottom-color: #14b8a6;
+}
+.code-block {
+  background-color: #e7e5e4; /* stone-200 */
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: #27272a; /* zinc-800 */
+  border: 1px solid #d6d3d1; /* stone-300 */
+}

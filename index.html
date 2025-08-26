@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Explainer: Shor's Algorithm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="antialiased">
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-10 shadow-sm">
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex-shrink-0">
+            <h1 class="text-xl font-bold text-zinc-800">Shor's Algorithm</h1>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-4">
+              <a
+                href="#introduction"
+                class="nav-link px-3 py-2 rounded-md text-sm font-medium text-zinc-600"
+                >Introduction</a
+              >
+              <a
+                href="#explorer"
+                class="nav-link px-3 py-2 rounded-md text-sm font-medium text-zinc-600"
+                >Algorithm Explorer</a
+              >
+              <a
+                href="#impact"
+                class="nav-link px-3 py-2 rounded-md text-sm font-medium text-zinc-600"
+                >Impact</a
+              >
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      <section id="introduction" class="mb-16 md:mb-24 text-center">
+        <h2
+          class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-800 mb-4"
+        >
+          From Factoring to Finding a Rhythm
+        </h2>
+        <p class="max-w-3xl mx-auto text-lg text-zinc-600 mb-8">
+          Shor's Algorithm is a landmark in quantum computing. Its genius lies
+          in transforming a difficult problem—finding the prime factors of a
+          large number—into a different problem that quantum computers are
+          uniquely good at: finding the period, or the repeating pattern, of a
+          special function. This interactive page will guide you through that
+          process.
+        </p>
+        <div
+          class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8"
+        >
+          <div class="p-6 bg-white rounded-lg shadow-md text-left">
+            <p class="font-semibold text-zinc-800">Hard Problem: Factoring</p>
+            <p class="text-zinc-600">
+              Find factors of <span class="font-mono">N</span>
+            </p>
+          </div>
+          <div
+            class="text-2xl font-bold text-teal-500 transform md:rotate-0 rotate-90"
+          >
+            &rarr;
+          </div>
+          <div class="p-6 bg-white rounded-lg shadow-md text-left">
+            <p class="font-semibold text-zinc-800">
+              Easier Problem: Period-Finding
+            </p>
+            <p class="text-zinc-600">
+              Find period <span class="font-mono">r</span> of
+              <span class="font-mono">a<sup>x</sup> mod N</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="explorer" class="mb-16 md:mb-24">
+        <div class="text-center mb-12">
+          <h2
+            class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-800 mb-4"
+          >
+            Interactive Algorithm Explorer
+          </h2>
+          <p class="max-w-3xl mx-auto text-lg text-zinc-600">
+            Follow the steps of Shor's Algorithm to factor the number 15. This
+            is a simplified, conceptual walkthrough to demonstrate the logic.
+            Click "Next Step" to advance through the process from classical
+            setup to quantum computation and final classical processing.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+          <div
+            class="flex flex-col md:flex-row items-center justify-between mb-6"
+          >
+            <div class="flex items-center space-x-4 mb-4 md:mb-0">
+              <label for="n-input" class="text-lg font-medium">Factor:</label>
+              <input
+                type="text"
+                id="n-input"
+                value="15"
+                readonly
+                class="w-24 p-2 text-center text-lg font-bold bg-stone-100 border border-stone-300 rounded-md"
+              />
+            </div>
+            <div class="flex space-x-2">
+              <button
+                id="start-btn"
+                class="btn-primary font-bold py-2 px-4 rounded-lg"
+              >
+                Start
+              </button>
+              <button
+                id="reset-btn"
+                class="btn-secondary font-bold py-2 px-4 rounded-lg"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="steps-container"
+            class="grid grid-cols-1 md:grid-cols-3 gap-6"
+          ></div>
+
+          <div
+            id="explanation-box"
+            class="mt-8 p-6 bg-stone-50 border border-stone-200 rounded-lg min-h-[100px]"
+          >
+            <p class="text-zinc-600 text-center">
+              Click "Start" to begin the factorization process.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="impact">
+        <div class="text-center mb-12">
+          <h2
+            class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-800 mb-4"
+          >
+            The Quantum Leap in Efficiency
+          </h2>
+          <p class="max-w-3xl mx-auto text-lg text-zinc-600">
+            The true power of Shor's Algorithm is its speed. While classical
+            computers slow down dramatically as numbers get larger, Shor's
+            algorithm scales efficiently. This chart illustrates the exponential
+            gap in performance, showing why quantum computers pose a threat to
+            current encryption standards. Use the slider to see how the gap
+            widens with larger numbers.
+          </p>
+        </div>
+        <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+          <div class="chart-container">
+            <canvas id="efficiencyChart"></canvas>
+          </div>
+          <div class="mt-8 flex flex-col items-center">
+            <label for="bits-slider" class="font-medium mb-2"
+              >Number of Bits to Factor:
+              <span id="bits-label" class="font-bold text-teal-600"
+                >512</span
+              ></label
+            >
+            <input
+              id="bits-slider"
+              type="range"
+              min="10"
+              max="4096"
+              value="512"
+              step="2"
+              class="w-full max-w-md"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-white mt-16 md:mt-24">
+      <div
+        class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-zinc-500"
+      >
+        <p>A conceptual demonstration of Shor's Algorithm.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
