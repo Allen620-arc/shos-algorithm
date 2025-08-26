@@ -96,7 +96,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
 
                     const currentStepData = this.state.steps[this.state.currentStep];
-                    this.dom.explanationBox.innerHTML = currentStepData.explanation(this.state);
+                    // FIX: Directly use the explanation string from JSON
+                    this.dom.explanationBox.innerHTML = currentStepData.explanation;
                 },
 
                 initChart() {
